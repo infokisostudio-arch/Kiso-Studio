@@ -16,10 +16,10 @@
   <meta property="og:site_name" content="Kiso Studio">
   <meta property="og:title" content="Kiso Studio | Menù digitali e siti web a Lecco">
   <meta property="og:description" content="Il menù del tuo locale, sempre aggiornato. Menù digitali per ristoranti, bar e pub e siti web su misura per ogni attività di Lecco e provincia.">
-  <!-- DA COMPLETARE quando il sito sarà online (servono URL assoluti):
-  <meta property="og:url" content="https://www.tuodominio.it/">
-  <meta property="og:image" content="https://www.tuodominio.it/anteprima.jpg">
-  <link rel="canonical" href="https://www.tuodominio.it/">
+  <meta property="og:url" content="https://www.kisostudio.it/">
+  <link rel="canonical" href="https://www.kisostudio.it/">
+  <!-- DA COMPLETARE: immagine per le anteprime di WhatsApp e social (1200×630)
+  <meta property="og:image" content="https://www.kisostudio.it/anteprima.jpg">
   -->
 
   <!-- Dati strutturati per i motori di ricerca: devono coincidere ESATTAMENTE con le domande e risposte
@@ -31,10 +31,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Devo saper usare Google Sheets?",
+      "name": "Devo essere bravo con il computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Ti consegniamo un foglio già pronto e ti mostriamo come usarlo. Basta cambiare una cella dal telefono, come scrivere un messaggio."
+        "text": "No. Ricevi un'area riservata già pronta, che si usa dal telefono come un'app: tocchi un piatto, cambi quello che serve e premi Salva. Alla consegna te la mostriamo noi."
       }
     },
     {
@@ -63,10 +63,10 @@
     },
     {
       "@type": "Question",
-      "name": "E se cancello o sbaglio qualcosa nel foglio?",
+      "name": "E se cancello o sbaglio qualcosa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Il foglio ha protezioni e menu a tendina per evitare gli errori più comuni, e Google Sheets conserva la cronologia delle versioni: si può sempre tornare indietro."
+        "text": "L'area riservata controlla i campi prima di salvare, chiede conferma prima di eliminare un piatto e ti fa vedere l'anteprima prima di pubblicare. Ogni salvataggio resta nello storico: si può sempre tornare indietro."
       }
     },
     {
@@ -74,7 +74,7 @@
       "name": "Il menù e il sito sono davvero miei?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. Foglio e sito vengono consegnati a te e non dipendi da noi né da piattaforme esterne."
+        "text": "Sì. Menù e area riservata vengono consegnati a te e non paghi canoni a nessuno: né a noi né a piattaforme esterne."
       }
     },
     {
@@ -98,7 +98,7 @@
       "name": "Posso inserire gli allergeni?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì, il foglio ha una colonna dedicata. Tenerla aggiornata resta compito del titolare."
+        "text": "Sì. Nell'area riservata spunti gli allergeni piatto per piatto, e i clienti possono filtrare il menù per escluderli. Tenerli aggiornati resta compito del titolare."
       }
     },
     {
@@ -807,144 +807,163 @@
       line-height: 1.5;
     }
 
-    /* ---------- Foglio stile Google Sheets (finto) ---------- */
-    .sheet {
+    /* ---------- Area riservata finta (stessa logica dell'area vera) ---------- */
+    .pn {
       overflow: hidden;
       border: 1px solid rgba(10, 11, 14, .14);
-      border-radius: 14px;
+      border-radius: 18px;
       background: #fff;
       box-shadow: 0 28px 50px -34px rgba(10, 11, 14, .35);
     }
-    .sheet-bar {
+    .pn-bar {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 16px;
-      border-bottom: 1px solid #E3E5E8;
+      padding: 14px 16px;
+      background: #0A0B0E;
+      color: #F5F5F7;
     }
-    .sheet-bar svg { flex: none; width: 20px; height: 20px; }
-    .sheet-title { font-size: .9375rem; font-weight: 600; }
-
-    /* Barra della formula: mostra la cella selezionata */
-    .sheet-formula {
+    .pn-bar svg { flex: none; width: 18px; height: 18px; color: #D9A441; }
+    .pn-title { font-size: .9375rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pn-venue { color: rgba(245, 245, 247, .6); font-weight: 400; }
+    .pn-tabs {
       display: flex;
-      align-items: center;
-      min-height: 34px;
-      border-bottom: 1px solid #E3E5E8;
-      color: #5b6068;
-      font-size: .8125rem;
-    }
-    .fx-ref { width: 58px; padding: 0 12px; border-right: 1px solid #E3E5E8; font-weight: 500; }
-    .fx-sep { padding: 0 12px; font-style: italic; font-family: Georgia, "Times New Roman", serif; }
-    .fx-val { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Su telefono la tabella scorre di lato dentro il suo riquadro */
-    .sheet-scroll { overflow-x: auto; }
-
-    /* Larghezze colonne: strette su telefono, così il Prezzo si vede già senza scorrere */
-    .c-num { width: 28px; }
-    .c-cat { width: 92px; }
-    .c-price { width: 72px; }
-    .c-flag { width: 98px; }
-    .c-daily { width: 140px; }
-
-    .sheet-table {
-      width: 100%;
-      min-width: 574px;
-      table-layout: fixed;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: .875rem;
-    }
-    .sheet-table th, .sheet-table td {
-      height: 44px;
-      padding: 0 8px;
-      border-right: 1px solid #E3E5E8;
-      border-bottom: 1px solid #E3E5E8;
-      font-weight: 400;
-      text-align: left;
-      white-space: nowrap;
+      gap: 6px;
+      padding: 10px 12px;
       overflow: hidden;
-      text-overflow: ellipsis;
-      /* quando una cella viene portata in vista non finisce sotto la barra */
+      border-bottom: 1px solid #ECEAE4;
+      font-size: .8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pn-tabs span { padding: 5px 12px; border: 1px solid #E3E1DA; border-radius: 99px; color: var(--ink-muted); }
+    .pn-tabs .is-on { background: #0A0B0E; border-color: #0A0B0E; color: #fff; }
+    .pn-head, .pn-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px 64px 52px;
+      gap: 8px;
+      align-items: center;
+      padding: 0 14px;
+    }
+    .pn-head {
+      padding-block: 8px;
+      background: #FAF9F6;
+      border-bottom: 1px solid #ECEAE4;
+      color: var(--ink-muted);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .pn-head > span:nth-child(n+2) { text-align: center; white-space: nowrap; }
+    .pn-s { display: none; }
+    @media (max-width: 480px) { .pn-l { display: none; } .pn-s { display: inline; } }
+    .pn-row {
+      min-height: 60px;
+      padding-block: 8px;
+      border-bottom: 1px solid #F0EEE8;
       scroll-margin: calc(var(--header-h) + 24px) 16px 24px 16px;
     }
-    .sheet-table th:last-child, .sheet-table td:last-child { border-right: 0; }
-    .sheet-table tbody tr:last-child > * { border-bottom: 0; }
-
-    .sheet-table .letters th {
-      height: 26px;
-      background: #F3F4F6;
-      color: #5b6068;
-      font-size: .75rem;
-      font-weight: 500;
-      text-align: center;
+    .pn-row:last-child { border-bottom: 0; }
+    .pn-main { display: flex; flex-direction: column; min-width: 0; }
+    .pn-name, .pn-cat { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 6px; }
+    .pn-name { min-height: 1.3em; font-weight: 600; font-size: .9375rem; line-height: 1.3; }
+    .pn-cat { min-height: 1.2em; color: var(--ink-muted); font-size: .75rem; }
+    .pn-cell { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 10px; }
+    .pn-price {
+      gap: 4px;
+      padding: 0 8px;
+      border: 1px solid #DEDBD3;
+      background: var(--cell-edit);
+      color: var(--ink-muted);
+      font-size: .875rem;
     }
-    .sheet-table thead tr:nth-child(2) th { height: 40px; background: #F8F9FA; font-size: .875rem; font-weight: 600; }
-    .sheet-table .rownum { padding: 0; background: #F3F4F6; color: #5b6068; font-size: .75rem; text-align: center; }
-    .sheet-table .cell-name { font-weight: 500; }
-    .sheet-table .col-price { text-align: right; }
-    .sheet-table .col-flag { text-align: left; }
-
-    /* Celle modificabili */
-    .sheet-table td.editable { padding: 0; background: var(--cell-edit); }
-    .sheet-table td.editable:focus-within,
-    .sheet-table td.is-active,
-    .sheet-table th.is-active {
-      outline: 2px solid var(--ink);
-      outline-offset: -2px;
-      background: #fff;
+    .pn-price:focus-within { border-color: var(--ink); background: #fff; }
+    .pn .is-active { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .pn-cell.is-hit { animation: cellHit 1.4s ease-out; }
+    @keyframes cellHit {
+      0%   { box-shadow: 0 0 0 6px rgba(217, 164, 65, .55); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0); }
     }
-    .sheet-table td.is-hit { animation: cellHit 1.4s ease-out; }
-
-    /* Articolo aggiunto o tolto */
-    .sheet-table tr.is-adding > * { animation: rowAppear .5s ease-out; }
+    .pn-row.is-adding { animation: rowAppear .5s ease-out; }
     @keyframes rowAppear { from { opacity: 0; } to { opacity: 1; } }
-    .sheet-table tr.is-removing > * { opacity: 0; transition: opacity .45s ease; }
+    .pn-row.is-removing { opacity: 0; transition: opacity .45s ease; }
     .menu-row.is-removing { opacity: 0; transition: opacity .45s ease; }
     .menu-cat.is-appearing { animation: featIn .55s cubic-bezier(.2, .8, .2, 1); }
-    @keyframes cellHit {
-      0%   { background: rgba(217, 164, 65, .6); }
-      100% { background: var(--cell-edit); }
-    }
 
-    .cell-input, .cell-select {
-      display: block;
+    .cell-input {
       width: 100%;
-      height: 43px;
+      min-width: 0;
+      height: 38px;
       margin: 0;
-      padding: 0 10px;
+      padding: 0;
       border: 0;
-      border-radius: 0;
       background: transparent;
-      color: inherit;
+      color: var(--ink);
       font: inherit;
       font-size: 1rem;            /* 16px: evita lo zoom automatico di iOS */
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
       outline: none;
     }
-    .cell-input { text-align: right; font-variant-numeric: tabular-nums; }
-    .cell-select {
+    /* Interruttore "Disponibile" */
+    .pn-switch {
       -webkit-appearance: none;
       appearance: none;
-      padding-right: 28px;
+      flex: none;
+      width: 46px;
+      height: 28px;
+      margin: 0;
+      border-radius: 99px;
+      background: #C9472F radial-gradient(circle, #fff 0 10px, transparent 11px) no-repeat left 1px center / 26px 26px;
       cursor: pointer;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b6068' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px;
+      transition: background-color .2s ease, background-position .2s ease;
     }
-    .cell-select.is-no { color: #9A3412; font-weight: 600; }   /* esaurito */
-    .cell-select.is-yes { font-weight: 600; }                  /* piatto del giorno */
-
-    .sheet-tabs {
+    .pn-switch:checked { background-color: #1F8A4C; background-position: right 1px center; }
+    /* Stella "Piatto del giorno" */
+    .pn-star {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      margin: 0;
+      border-radius: 10px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a968c' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.7 5.9 6.3.6-4.8 4.3 1.4 6.3L12 16.9l-5.6 3.2 1.4-6.3L3 9.5l6.3-.6z'/%3E%3C/svg%3E") no-repeat center / 24px 24px;
+      cursor: pointer;
+    }
+    .pn-star:checked { background-color: #FBF0D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D9A441' stroke='%23B8862E' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.7 5.9 6.3.6-4.8 4.3 1.4 6.3L12 16.9l-5.6 3.2 1.4-6.3L3 9.5l6.3-.6z'/%3E%3C/svg%3E"); }
+    .pn-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 12px;
-      border-top: 1px solid #E3E5E8;
-      background: #F3F4F6;
+      padding: 12px 14px;
+      border-top: 1px solid #ECEAE4;
+      background: #FAF9F6;
       font-size: .8125rem;
     }
-    .sheet-tab { padding: 4px 14px; border-radius: 6px; background: #fff; font-weight: 600; }
-    .sheet-hint { color: #5b6068; }
+    .pn-edit { min-width: 0; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pn-edit b { color: var(--ink); font-weight: 600; }
+    .pn-saved {
+      flex: none;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: #E6F4EA;
+      color: #1F6B3A;
+      font-weight: 600;
+    }
+    .pn-saved.is-on { animation: savedPop 1.2s ease-out; }
+    @keyframes savedPop {
+      0%   { background: #1F8A4C; color: #fff; transform: scale(1.08); }
+      100% { background: #E6F4EA; color: #1F6B3A; transform: none; }
+    }
+    @media (max-width: 380px) {
+      .pn-head, .pn-row { grid-template-columns: minmax(0, 1fr) 74px 50px 38px; gap: 6px; padding-inline: 10px; }
+      .pn-head { font-size: .625rem; }
+      .pn-venue { display: none; }
+    }
 
     /* ---------- Telefono della demo ---------- */
     .phone-col {
@@ -1052,16 +1071,8 @@
     @media (min-width: 900px) {
       /* Il telefono è centrato in verticale rispetto a tutta la colonna di sinistra (stessa dimensione di prima) */
       .demo-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 48px; align-items: center; }
-      .demo-back, .sheet-hint { display: none; }
+      .demo-back { display: none; }
       .demo-peek { display: none !important; }
-      .cell-input, .cell-select { font-size: .9375rem; }
-      .c-num { width: 40px; }
-      .c-cat { width: 104px; }
-      .c-price { width: 90px; }
-      .c-flag { width: 116px; }
-      .c-daily { width: 156px; }
-      .sheet-table { min-width: 640px; font-size: .9375rem; }
-      .sheet-table th, .sheet-table td { padding: 0 10px; }
     }
 
     /* ==================================================================
@@ -2317,8 +2328,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .menu-row.is-flash, .menu-price.is-in, .feat.is-new, .sheet-table td.is-hit, .demo-peek, .menu-cat.is-appearing, .sheet-table tr.is-adding > * { animation: none; }
-      .sheet-table tr.is-removing > *, .menu-row.is-removing { transition: none; }
+      .menu-row.is-flash, .menu-price.is-in, .feat.is-new, .pn-cell.is-hit, .pn-saved.is-on, .demo-peek, .menu-cat.is-appearing, .pn-row.is-adding { animation: none; }
+      .pn-row.is-removing, .menu-row.is-removing { transition: none; }
       .skip-link { transition: none; }
       .chalk-arrows { animation: none; }
       .chalk-line { animation: none; stroke-dashoffset: 0; }
@@ -2388,7 +2399,7 @@
         <!-- Telefono: decorativo per chi usa lo screen reader, descritto dall'aria-label -->
         <div class="hero-visual reveal" style="--d:.3s" data-phone>
           <div class="phone" role="img"
-               aria-label="Anteprima di un menù digitale su smartphone: quando il titolare cambia un prezzo nel foglio Google, il menù mostra il nuovo prezzo.">
+               aria-label="Anteprima di un menù digitale su smartphone: quando il titolare cambia un prezzo nell'area riservata, il menù mostra il nuovo prezzo.">
             <div class="phone-screen">
               <div class="phone-island"></div>
 
@@ -2475,7 +2486,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
             Lecco e provincia
           </span>.
-          Il&nbsp;titolare modifica un foglio Google dal telefono e il menù online si aggiorna in pochi minuti.
+          Il&nbsp;titolare gestisce tutto da un'area riservata sul telefono, e il menù online si aggiorna in pochi minuti.
         </p>
         </div>
       </div>
@@ -2500,11 +2511,11 @@
           <li class="step reveal">
             <div class="step-top">
               <span class="step-num" aria-hidden="true">2</span>
-              <!-- Icona: foglio di calcolo -->
-              <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 18h36M6 29h36M19 18v22"/></svg>
+              <!-- Icona: lucchetto (area riservata) -->
+              <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="21" width="28" height="22" rx="3"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="31" r="2.5"/><path d="M24 33.5V37"/></svg>
             </div>
-            <h3 class="step-name">Ricevi il tuo foglio Google</h3>
-            <p class="step-desc">Un foglio semplice, già pronto e tuo.</p>
+            <h3 class="step-name">Ricevi la tua area riservata</h3>
+            <p class="step-desc">Un pannello semplice, solo tuo, che usi dal telefono come un'app.</p>
           </li>
 
           <li class="step reveal">
@@ -2514,7 +2525,7 @@
               <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 8h6"/><path d="M19 25l4 4 7-8"/></svg>
             </div>
             <h3 class="step-name">Aggiorni dal telefono</h3>
-            <p class="step-desc">Cambi un prezzo, segni un piatto esaurito o aggiungi il piatto del giorno: il menù si aggiorna in pochi minuti.</p>
+            <p class="step-desc">Cambi un prezzo, segni un piatto esaurito, carichi una foto o scegli il piatto del giorno: il menù si aggiorna in pochi minuti.</p>
           </li>
         </ol>
       </div>
@@ -2525,54 +2536,32 @@
       <div class="container">
         <div class="demo-grid">
 
-        <!-- Colonna sinistra: titolo, pulsanti guida, foglio. Il telefono si centra su tutto questo blocco -->
+        <!-- Colonna sinistra: titolo, pulsanti guida, area riservata. Il telefono si centra su tutto questo blocco -->
         <div class="demo-left">
         <h2 class="demo-title reveal" id="demo-title">Provalo tu</h2>
 
-        <!-- Pulsanti guida: eseguono l'azione in automatico sul foglio -->
+        <!-- Pulsanti guida: eseguono l'azione in automatico nell'area riservata -->
         <div class="demo-actions reveal" role="group" aria-label="Azioni guidate">
           <button type="button" class="demo-btn" data-action="price">Cambia un prezzo</button>
           <button type="button" class="demo-btn" data-action="soldout">Segna un piatto esaurito</button>
           <button type="button" class="demo-btn" data-action="daily">Aggiungi il piatto del giorno</button>
           <button type="button" class="demo-btn" data-action="add">Aggiungi un articolo</button>
         </div>
-        <p class="demo-hint reveal">Oppure modifica tu le celle evidenziate del foglio.</p>
+        <p class="demo-hint reveal">Oppure prova tu: è la stessa area riservata che userai dal telefono.</p>
 
-          <!-- Foglio (la tabella viene costruita da JavaScript) -->
+          <!-- Area riservata finta (le righe dei piatti vengono costruite da JavaScript) -->
           <div class="sheet-col reveal">
-            <div class="sheet" data-sheet>
-              <div class="sheet-bar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
-                <span class="sheet-title">Menù Birreria del Molo</span>
+            <div class="pn" data-sheet>
+              <div class="pn-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <span class="pn-title">Area riservata<span class="pn-venue"> · Birreria del Molo</span></span>
               </div>
-              <div class="sheet-formula" aria-hidden="true">
-                <span class="fx-ref" data-fx-ref>A1</span>
-                <span class="fx-sep">fx</span>
-                <span class="fx-val" data-fx-val>Categoria</span>
-              </div>
-              <div class="sheet-scroll" data-sheet-scroll>
-                <table class="sheet-table">
-                  <caption class="sr-only">Foglio di esempio con il menù di un locale. Puoi modificare le colonne Prezzo, Disponibile e Piatto del giorno.</caption>
-                  <colgroup>
-                    <col class="c-num"><col class="c-cat"><col><col class="c-price"><col class="c-flag"><col class="c-daily">
-                  </colgroup>
-                  <thead>
-                    <tr class="letters" aria-hidden="true"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
-                    <tr>
-                      <th class="rownum" aria-hidden="true">1</th>
-                      <th scope="col">Categoria</th>
-                      <th scope="col">Nome</th>
-                      <th scope="col" class="col-price">Prezzo</th>
-                      <th scope="col">Disponibile</th>
-                      <th scope="col">Piatto del giorno</th>
-                    </tr>
-                  </thead>
-                  <tbody data-sheet-body></tbody>
-                </table>
-              </div>
-              <div class="sheet-tabs" aria-hidden="true">
-                <span class="sheet-tab">Menù</span>
-                <span class="sheet-hint">Scorri di lato per vedere tutte le colonne</span>
+              <div class="pn-tabs" aria-hidden="true"><span class="is-on">Piatti</span><span>Il locale</span><span>Orari</span><span>Aspetto</span><span>Lingue</span><span>QR code</span></div>
+              <div class="pn-head" aria-hidden="true"><span>Piatto</span><span>Prezzo</span><span><span class="pn-l">Disponibile</span><span class="pn-s">Disp.</span></span><span><span class="pn-l">Del giorno</span><span class="pn-s">Oggi</span></span></div>
+              <div class="pn-list" role="list" aria-label="Piatti del menù di esempio: puoi cambiare prezzo, disponibilità e piatto del giorno" data-sheet-body></div>
+              <div class="pn-foot" aria-hidden="true">
+                <span class="pn-edit"><b data-fx-ref>Tocca un piatto</b> <span data-fx-val></span></span>
+                <span class="pn-saved" data-saved>✓ Salvato</span>
               </div>
             </div>
           </div>
@@ -2592,7 +2581,7 @@
                 </div>
               </div>
             </div>
-            <button type="button" class="demo-back" data-back>Torna al foglio</button>
+            <button type="button" class="demo-back" data-back>Torna all'area riservata</button>
           </div>
 
         </div>
@@ -2665,7 +2654,7 @@
             <ul class="al-points reveal">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Il cliente scrive o tocca le sue allergie, direttamente dal telefono.</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>I piatti non adatti spariscono: restano solo quelli che può mangiare.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Gli allergeni stanno in una colonna del foglio: li aggiorni tu e il menù cambia in pochi minuti.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Gli allergeni si spuntano piatto per piatto nell'area riservata: li aggiorni tu e il menù cambia in pochi minuti.</span></li>
             </ul>
 
             <p class="al-note reveal">Il filtro usa i 14 allergeni previsti dalla normativa europea. È un aiuto in più e non sostituisce il personale: gli allergeni li inserisce e li aggiorna il titolare, e per allergie gravi il cliente chiede sempre conferma in sala. <a href="#contatti">Vuoi il filtro sul tuo menù? Scrivici.</a></p>
@@ -2711,7 +2700,7 @@
             <!-- Icona: griglia di app barrata -->
             <svg class="perk-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><rect x="27" y="9" width="12" height="12" rx="2"/><rect x="9" y="27" width="12" height="12" rx="2"/><rect x="27" y="27" width="12" height="12" rx="2"/><path d="M5 43L43 5"/></svg>
             <h3 class="perk-name">Nessuna app, nessun gestionale</h3>
-            <p class="perk-desc">Basta un foglio Google.</p>
+            <p class="perk-desc">Basta la tua area riservata, dal telefono.</p>
           </li>
           <li class="perk reveal">
             <!-- Icona: chiave -->
@@ -2834,8 +2823,8 @@
 
           <div class="faq-list">
           <details class="faq-item reveal" name="faq">
-            <summary><span class="faq-q">Devo saper usare Google Sheets?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <p class="faq-a">No. Ti consegniamo un foglio già pronto e ti mostriamo come usarlo. Basta cambiare una cella dal telefono, come scrivere un messaggio.</p>
+            <summary><span class="faq-q">Devo essere bravo con il computer?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="faq-a">No. Ricevi un'area riservata già pronta, che si usa dal telefono come un'app: tocchi un piatto, cambi quello che serve e premi Salva. Alla consegna te la mostriamo noi.</p>
           </details>
           <details class="faq-item reveal" name="faq">
             <summary><span class="faq-q">Quanto tempo ci mette il menù ad aggiornarsi?</span><span class="faq-icon" aria-hidden="true"></span></summary>
@@ -2850,12 +2839,12 @@
             <p class="faq-a">Nessun abbonamento</p>
           </details>
           <details class="faq-item reveal" name="faq">
-            <summary><span class="faq-q">E se cancello o sbaglio qualcosa nel foglio?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <p class="faq-a">Il foglio ha protezioni e menu a tendina per evitare gli errori più comuni, e Google Sheets conserva la cronologia delle versioni: si può sempre tornare indietro.</p>
+            <summary><span class="faq-q">E se cancello o sbaglio qualcosa?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="faq-a">L'area riservata controlla i campi prima di salvare, chiede conferma prima di eliminare un piatto e ti fa vedere l'anteprima prima di pubblicare. Ogni salvataggio resta nello storico: si può sempre tornare indietro.</p>
           </details>
           <details class="faq-item reveal" name="faq">
             <summary><span class="faq-q">Il menù e il sito sono davvero miei?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <p class="faq-a">Sì. Foglio e sito vengono consegnati a te e non dipendi da noi né da piattaforme esterne.</p>
+            <p class="faq-a">Sì. Menù e area riservata vengono consegnati a te e non paghi canoni a nessuno: né a noi né a piattaforme esterne.</p>
           </details>
           <details class="faq-item reveal" name="faq">
             <summary><span class="faq-q">E se un giorno non voglio più lavorare con voi?</span><span class="faq-icon" aria-hidden="true"></span></summary>
@@ -2867,7 +2856,7 @@
           </details>
           <details class="faq-item reveal" name="faq">
             <summary><span class="faq-q">Posso inserire gli allergeni?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <p class="faq-a">Sì, il foglio ha una colonna dedicata. Tenerla aggiornata resta compito del titolare.</p>
+            <p class="faq-a">Sì. Nell'area riservata spunti gli allergeni piatto per piatto, e i clienti possono filtrare il menù per escluderli. Tenerli aggiornati resta compito del titolare.</p>
           </details>
           <details class="faq-item reveal" name="faq">
             <summary><span class="faq-q">Posso avere le foto dei piatti e il menù in più lingue?</span><span class="faq-icon" aria-hidden="true"></span></summary>
@@ -3122,7 +3111,7 @@
       sync();
     })();
 
-    /* ---------- 3. Demo interattiva: foglio + menù sul telefono ---------- */
+    /* ---------- 3. Demo interattiva: area riservata + menù sul telefono ---------- */
     (function () {
       var root = document.getElementById('demo');
       if (!root) return;
@@ -3145,7 +3134,7 @@
       var wide     = window.matchMedia('(min-width: 900px)'); // stesso punto del CSS: due colonne
       var behavior = reduce ? 'auto' : 'smooth';
 
-      /* ---- Dati di esempio (il "foglio") ---- */
+      /* ---- Dati di esempio (i piatti dell'area riservata) ---- */
       var ITEMS = [
         { cat: 'Birre',    name: 'Birra piccola',          price: '3,50',  desc: 'Alla spina, 0,2 l' },
         { cat: 'Birre',    name: 'Birra media',            price: '5,00',  desc: 'Alla spina, 0,4 l' },
@@ -3169,35 +3158,36 @@
       function flash(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
       function byName(name) { return ITEMS.filter(function (it) { return it.name === name; })[0]; }
 
-      /* ---- Costruzione del foglio e del menù ---- */
+      /* ---- Costruzione dell'area riservata e del menù ---- */
       var lists = {};   // categoria -> { head, ul } nel menù del telefono
 
-      // Riga del foglio. Con blank = true le celle di testo partono vuote (animazione "Aggiungi un articolo").
+      // Riga di un piatto nell'area riservata. Con blank = true nome e categoria partono vuoti (animazione "Aggiungi un articolo").
       function buildSheetRow(it, idx, blank) {
-        it.row = idx + 2;                         // numero di riga nel foglio (la riga 1 è l'intestazione)
-        var tr = document.createElement('tr');
+        var tr = document.createElement('div');
+        tr.className = 'pn-row';
+        tr.setAttribute('role', 'listitem');
         tr.innerHTML =
-          '<td class="rownum" aria-hidden="true">' + it.row + '</td>' +
-          '<td>' + (blank ? '' : it.cat) + '</td>' +
-          '<th scope="row" class="cell-name">' + (blank ? '' : it.name) + '</th>' +
-          '<td class="editable col-price"><input class="cell-input" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="Prezzo, ' + it.name + '"></td>' +
-          '<td class="editable col-flag"><select class="cell-select" aria-label="Disponibile, ' + it.name + '"><option value="1">SÌ</option><option value="0">NO</option></select></td>' +
-          '<td class="editable col-flag"><select class="cell-select" aria-label="Piatto del giorno, ' + it.name + '"><option value="0">NO</option><option value="1">SÌ</option></select></td>';
+          '<div class="pn-main"><span class="pn-name">' + (blank ? '' : it.name) + '</span><span class="pn-cat">' + (blank ? '' : it.cat) + '</span></div>' +
+          '<div class="pn-cell pn-price"><span aria-hidden="true">€</span><input class="cell-input" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="Prezzo, ' + it.name + '"></div>' +
+          '<div class="pn-cell"><input class="pn-switch" type="checkbox" role="switch" aria-label="Disponibile, ' + it.name + '"></div>' +
+          '<div class="pn-cell"><input class="pn-star" type="checkbox" aria-label="Piatto del giorno, ' + it.name + '"></div>';
         tbody.appendChild(tr);
+        tr.__it = it;
         it.tr      = tr;
-        it.tdCat   = tr.children[1];
-        it.thName  = tr.children[2];
-        it.tdPrice = tr.children[3];
-        it.tdAvail = tr.children[4];
-        it.tdDaily = tr.children[5];
-        it.input    = it.tdPrice.firstChild;
+        it.tdCat   = tr.querySelector('.pn-cat');
+        it.thName  = tr.querySelector('.pn-name');
+        it.tdPrice = tr.children[1];
+        it.tdAvail = tr.children[2];
+        it.tdDaily = tr.children[3];
+        it.input    = it.tdPrice.querySelector('input');
         it.selAvail = it.tdAvail.firstChild;
         it.selDaily = it.tdDaily.firstChild;
         it.input.value = blank ? '' : it.price;
-        it.selAvail.value = '1';
-        it.selDaily.value = '0';
+        it.selAvail.checked = true;
+        it.selDaily.checked = false;
         return tr;
       }
+      function rowItem(el) { var r = el.closest && el.closest('.pn-row'); return r ? r.__it : null; }
 
       // Riga del menù sul telefono (raggruppata per categoria; la categoria nuova viene creata al volo)
       function buildPhoneRow(it) {
@@ -3224,7 +3214,7 @@
         it.catHead = lists[it.cat].head;
       }
 
-      // Toglie un articolo aggiunto (foglio e telefono); se la categoria resta vuota sparisce anch'essa
+      // Toglie un articolo aggiunto (area riservata e telefono); se la categoria resta vuota sparisce anch'essa
       function removeItem(it) {
         it.tr.remove();
         it.li.remove();
@@ -3278,17 +3268,20 @@
       ITEMS.forEach(function (it) { paintRow(it, false); paintSelects(it); });
       paintFeatured();
 
-      /* ---- Barra della formula ---- */
+      /* ---- Riga di stato in fondo al pannello: cosa si sta modificando ---- */
+      var FIELDS = ['Categoria', 'Nome', 'Prezzo', 'Disponibile', 'Piatto del giorno'];
+      var saved = $('[data-saved]');
       function cellValue(it, col) {
         if (col === 0) return it.cat;
         if (col === 1) return it.name;
-        if (col === 2) return it.price;
-        if (col === 3) return it.avail ? 'SÌ' : 'NO';
-        return it.daily ? 'SÌ' : 'NO';
+        if (col === 2) return it.price + ' €';
+        if (col === 3) return it.avail ? 'sì' : 'no, esaurito';
+        return it.daily ? 'sì' : 'no';
       }
       function setFx(it, col, override) {
-        fxRef.textContent = COL_LETTERS[col] + it.row;
-        fxVal.textContent = (override !== undefined) ? override : cellValue(it, col);
+        fxRef.textContent = it.thName.textContent || 'Nuovo piatto';
+        var v = (override !== undefined) ? override : cellValue(it, col);
+        fxVal.textContent = '· ' + FIELDS[col] + ': ' + (v === '' ? '…' : v);
       }
 
       /* ---- Annuncio per screen reader ---- */
@@ -3311,6 +3304,7 @@
         paintSelects(it);
         paintFeatured();
         if (cell) flash(cell, 'is-hit');
+        flash(saved, 'is-on');
         announce(message(it, field));
         return true;
       }
@@ -3345,22 +3339,22 @@
       tbody.addEventListener('input', function (e) {
         var el = e.target;
         if (!el.classList.contains('cell-input')) return;
-        var it = ITEMS[el.closest('tr').sectionRowIndex];
+        var it = rowItem(el);
         if (!it) return;
         var clean = el.value.replace(/[^0-9.,]/g, '');   // solo cifre, virgola e punto
         if (clean !== el.value) el.value = clean;
-        setFx(it, 2, clean);
+        setFx(it, 2, clean ? clean + ' €' : '');
         var n = parsePrice(clean);
         if (n !== null && commit(it, 'price', formatPrice(n))) showPeek();
       });
 
       tbody.addEventListener('change', function (e) {
         var el = e.target;
-        if (el.tagName !== 'SELECT') return;
-        var it = ITEMS[el.closest('tr').sectionRowIndex];
+        if (el.type !== 'checkbox') return;
+        var it = rowItem(el);
         if (!it) return;
         var isAvail = (el === it.selAvail);
-        commit(it, isAvail ? 'avail' : 'daily', el.value === '1');
+        commit(it, isAvail ? 'avail' : 'daily', el.checked);
         setFx(it, isAvail ? 3 : 4);
         showPeek();
       });
@@ -3369,15 +3363,14 @@
       tbody.addEventListener('focusout', function (e) {
         var el = e.target;
         if (!el.classList.contains('cell-input')) return;
-        var it = ITEMS[el.closest('tr').sectionRowIndex];
+        var it = rowItem(el);
         if (!it) return;
         el.value = it.price;
       });
       tbody.addEventListener('focusin', function (e) {
         var el = e.target;
-        var tr = el.closest && el.closest('tr');
-        if (!tr || !el.closest('td.editable')) return;
-        var it = ITEMS[tr.sectionRowIndex];
+        if (!el.closest || !el.closest('.pn-cell')) return;
+        var it = rowItem(el);
         if (!it) return;
         setFx(it, el.classList.contains('cell-input') ? 2 : (el === it.selAvail ? 3 : 4));
       });
@@ -3391,7 +3384,7 @@
         if (prev) prev.classList.remove('is-active');
         if (td) td.classList.add('is-active');
       }
-      // Porta la cella in vista (anche di lato nel foglio) e la seleziona. Niente focus: non apre la tastiera.
+      // Porta la cella in vista nel pannello e la seleziona. Niente focus: non apre la tastiera.
       async function focusCell(it, td, col, override) {
         td.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: behavior });
         await sleep(500);
@@ -3417,7 +3410,7 @@
       }
 
       var actions = {
-        // Nuovo articolo: compare una riga nel foglio, viene "scritta", poi entra nel menù.
+        // Nuovo articolo: compare una riga nel pannello, viene "scritta", poi entra nel menù.
         // Premendo di nuovo il pulsante l'articolo viene tolto, così si può rivedere la demo.
         add: async function () {
           if (extra) {
@@ -3428,6 +3421,7 @@
             old.li.classList.add('is-removing');
             await sleep(520);
             removeItem(old);
+            flash(saved, 'is-on');
             extra = null;
             announce('Menù aggiornato: ' + old.name + ' è stato tolto.');
             await sleep(300);
@@ -3453,6 +3447,7 @@
           paintSelects(it);
           paintFeatured();
           flash(it.tdPrice, 'is-hit');
+          flash(saved, 'is-on');
           if (it.newCat) it.catHead.classList.add('is-appearing');
           extra = it;
           announce('Menù aggiornato: aggiunto ' + it.name + ', ' + it.price + ' euro, nella categoria ' + it.cat + '.');
@@ -3483,7 +3478,7 @@
           var next = !it.avail;
           await focusCell(it, it.tdAvail, 3);
           await sleep(500);
-          it.selAvail.value = next ? '1' : '0';
+          it.selAvail.checked = next;
           commit(it, 'avail', next, it.tdAvail);
           setFx(it, 3);
           keepInView(it);
@@ -3495,8 +3490,8 @@
           var next = !it.daily;
           await focusCell(it, it.tdDaily, 4);
           await sleep(500);
-          if (next && !it.avail) { it.selAvail.value = '1'; commit(it, 'avail', true, it.tdAvail); }
-          it.selDaily.value = next ? '1' : '0';
+          if (next && !it.avail) { it.selAvail.checked = true; commit(it, 'avail', true, it.tdAvail); }
+          it.selDaily.checked = next;
           commit(it, 'daily', next, it.tdDaily);
           setFx(it, 4);
           if (next) menu.scrollTo({ top: 0, behavior: behavior });
@@ -3514,7 +3509,7 @@
         hidePeek();
         try { await actions[name](); }
         finally { setActive(null); busy = false; setButtons(false); }
-        // Su telefono il menù è sotto il foglio: lo portiamo in vista per far vedere l'effetto
+        // Su telefono il menù è sotto il pannello: lo portiamo in vista per far vedere l'effetto
         if (!wide.matches) {
           await sleep(250);
           phoneEl.scrollIntoView({ behavior: behavior, block: 'center' });
